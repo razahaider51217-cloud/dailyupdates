@@ -14,6 +14,15 @@ const CATEGORIES = [
   { id: 'tech',     label: 'Tech',               source: 'TechCrunch',          feed: 'https://techcrunch.com/feed/' }
 ];
 
+const ICONS = {
+  top: '<path d="M4 4h16v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4z"/><path d="M8 8h8M8 12h8M8 16h5"/>',
+  politics: '<path d="M3 21h18M4 18h16M6 18v-8M10 18v-8M14 18v-8M18 18v-8M3 10l9-5 9 5H3z"/>',
+  local: '<path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/>',
+  sports: '<path d="M8 21h8M12 17v4M7 4h10v4a5 5 0 0 1-10 0V4z"/><path d="M7 6H4a2 2 0 0 0 2 4h1M17 6h3a2 2 0 0 1-2 4h-1"/>',
+  business: '<path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/>',
+  tech: '<rect x="7" y="7" width="10" height="10" rx="2"/><path d="M9 3v4M15 3v4M9 17v4M15 17v4M3 9h4M3 15h4M17 9h4M17 15h4"/>'
+};
+
 const MAX_ITEMS = 12;
 const FETCH_TIMEOUT_MS = 15000;
 const fetchOpts = () => ({ cache: 'no-store', signal: AbortSignal.timeout(FETCH_TIMEOUT_MS) });
@@ -36,13 +45,15 @@ async function fetchViaRss2Json(feedUrl) {
   if (!res.ok) throw new Error('rss2json HTTP ' + res.status);
   const data = await res.json();
   if (data.status !== 'ok') throw new Error(data.message || 'rss2json error');
-  return (data.items || []).slice(0, MAX_ITEMS).map(item => ({
+  const items = (data.items || []).slice(0, MAX_ITEMS).map(item => ({
     title: item.title || '',
     link: item.link || '#',
     snippet: stripHtml(item.description || ''),
-    image: item.thumbnail || '',
+    image: item.thumbnail || (item.enclosure && item.enclosure.link) || firstImageUrl(item.description) || '',
     publishedAt: item.pubDate ? new Date(item.pubDate) : null
   }));
+  if (!items.length) throw new Error('rss2json returned no items');
+  return items;
 }
 
 // Multiple CORS proxies tried in order (in case one is slow or down)
@@ -78,7 +89,7 @@ async function fetchViaAllOrigins(feedUrl) {
       title: textOf(item, 'title'),
       link: textOf(item, 'link'),
       snippet: stripHtml(textOf(item, 'description')),
-      image: firstImageInItem(item),
+      image: firstImageInItem(item) || firstImageUrl(textOf(item, 'description')),
       publishedAt: parseDate(textOf(item, 'pubDate'))
     }));
   }
@@ -93,7 +104,7 @@ async function fetchViaAllOrigins(feedUrl) {
       title: (entry.querySelector('title') ? entry.querySelector('title').textContent : '').trim(),
       link: linkEl ? (linkEl.getAttribute('href') || '') : '',
       snippet: stripHtml(textEl ? textEl.textContent : ''),
-      image: '',
+      image: firstImageUrl(textEl ? textEl.textContent : ''),
       publishedAt: parseDate(dateEl ? dateEl.textContent : '')
     };
   });
@@ -131,9 +142,14 @@ function renderItems(items) {
     const safeTitle = escapeHtml(item.title);
     const safeSnippet = escapeHtml(item.snippet);
     const featured = idx === 0 ? ' card--featured' : '';
-    const media = item.image
-      ? '<div class="card-img-wrap"><img class="card-img" src="' + escapeAttr(sanitizeImage(item.image)) + '" alt="" loading="lazy" onerror="this.remove()"></div>'
-      : '<div class="card-img-wrap" style="aspect-ratio:16/9"></div>';
+    const cat = getActiveCat();
+    const imgUrl = sanitizeImage(item.image);
+    const media = imgUrl
+      ? '<div class="card-img-wrap"><img class="card-img" src="' + escapeAttr(imgUrl) + '" alt="" loading="lazy" onerror="this.remove()"></div>'
+      : '<div class="card-img-wrap card-img-placeholder">' +
+          '<span class="placeholder-svg"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (ICONS[cat.id] || '') + '</svg></span>' +
+          '<span class="placeholder-label">' + escapeHtml(cat.label) + '</span>' +
+        '</div>';
     return (
       '<article class="card' + featured + '">' +
         media +
@@ -215,6 +231,16 @@ function escapeHtml(str) {
 
 function escapeAttr(str) {
   return escapeHtml(str);
+}
+
+/* Grab the first http(s) image URL that appears in HTML */
+function firstImageUrl(html) {
+  const m = (html || '').match(/<img[^>]+src=["']([^"']+)["']/i);
+  return m ? m[1] : '';
+}
+
+function getActiveCat() {
+  return CATEGORIES.find(c => c.id === activeCategory) || CATEGORIES[0];
 }
 
 /* Keep image URLs http(s) only; upgrade http->https to avoid mixed-content blocking */

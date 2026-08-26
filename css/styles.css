@@ -177,6 +177,13 @@ html[data-theme="dark"] .tab.active { background: linear-gradient(135deg, var(--
 .card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
 .card-img-wrap { position: relative; background: linear-gradient(135deg, #1d4368, #0f2a43); }
 .card-img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; }
+.card-img-placeholder {
+  aspect-ratio: 16 / 9;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
+  color: rgba(255, 255, 255, 0.92); background: linear-gradient(135deg, #1d4368, #0f2a43);
+}
+.placeholder-svg svg { display: block; }
+.placeholder-label { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.6px; text-transform: uppercase; opacity: 0.85; }
 .card-accent { height: 4px; background: linear-gradient(90deg, var(--accent), var(--gold)); }
 .card-body { padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 9px; flex: 1; }
 .card-meta { font-size: 0.75rem; color: var(--muted); display: flex; align-items: center; justify-content: space-between; gap: 10px; }

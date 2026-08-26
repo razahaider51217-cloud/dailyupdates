@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact — Daily News Updates</title>
+  <meta name="description" content="Contact Daily News Updates for questions, corrections, copyright notices, or advertising inquiries." />
+  <link rel="canonical" href="https://dailynewsupdates.com/contact.html" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-mark">DN</span>
+        <span class="brand-text">Daily News Updates</span>
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="contact.html" class="active">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <article class="page">
+      <h1>Contact Us</h1>
+      <p>We welcome questions, corrections, copyright notices, and advertising inquiries. Please use the form below or email us directly at <a href="mailto:contact@dailynewsupdates.com">contact@dailynewsupdates.com</a>.</p>
+
+      <form id="contact-form" action="mailto:contact@dailynewsupdates.com" method="post" enctype="text/plain" novalidate>
+        <div class="form-group">
+          <label for="name">Your name</label>
+          <input type="text" id="name" name="name" required />
+        </div>
+        <div class="form-group">
+          <label for="email">Your email address</label>
+          <input type="email" id="email" name="email" required />
+        </div>
+        <div class="form-group">
+          <label for="message">Message</label>
+          <textarea id="message" name="message" required></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary">Send message</button>
+      </form>
+
+      <p class="form-note">
+        By submitting this form you agree that we may use the information you provide to respond to your inquiry, as described in our
+        <a href="privacy-policy.html">Privacy Policy</a>. We do not sell or share your contact details with third parties.
+      </p>
+
+      <h2 id="corrections">Corrections &amp; Copyright Notices</h2>
+      <p>Because we display headlines and excerpts from other publishers, please include the story title, source publisher, and a link to the original article when submitting a correction or copyright notice. We aim to respond within 3 business days.</p>
+
+      <h2>Mailing Address</h2>
+      <p>Daily News Updates<br />123 Main Street, Suite 400<br />New York, NY 10001<br />United States</p>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-bottom">
+      <p class="disclaimer">
+        Disclaimer: Daily News Updates is an independent aggregator and is not affiliated with, endorsed by, or sponsored by any publisher listed on this site.
+        Headlines, summaries and images are the property of their respective publishers. This site may display third-party advertising (including Google AdSense).
+      </p>
+      <p class="copyright">© <span id="year"></span> Daily News Updates. All rights reserved. | <a href="privacy-policy.html">Privacy Policy</a> | <a href="terms-of-use.html">Terms of Use</a></p>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

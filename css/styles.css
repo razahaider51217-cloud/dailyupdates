@@ -136,6 +136,7 @@ img { max-width: 100%; display: block; }
 .hero h1 { font-family: var(--font-serif); font-weight: 900; font-size: clamp(1.8rem, 4vw, 2.6rem); line-height: 1.15; color: var(--navy); }
 html[data-theme="dark"] .hero h1 { color: #fff; }
 .hero .subtitle { color: var(--muted); margin-top: 10px; font-size: 1.05rem; }
+.editorial { color: var(--muted); margin-top: 10px; font-size: 0.95rem; line-height: 1.6; max-width: 640px; }
 .updated-line { margin-top: 12px; font-size: 0.85rem; color: var(--muted); display: inline-flex; align-items: center; gap: 6px; }
 .updated-line::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #2ecc71; }
 

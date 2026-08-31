@@ -1,0 +1,21 @@
+{
+  "spec": {
+    "name": "dailyupdates",
+    "region": "nyc",
+    "static_sites": [
+      {
+        "name": "dailyupdates",
+        "environment_slug": "html",
+        "source_dir": "/",
+        "github": {
+          "branch": "main",
+          "deploy_on_push": true,
+          "repo": "razahaider51217-cloud/dailyupdates"
+        },
+        "routes": [
+          { "path": "/", "preserve_path_prefix": false }
+        ]
+      }
+    ]
+  }
+}
